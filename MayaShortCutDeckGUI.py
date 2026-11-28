@@ -43,7 +43,25 @@ class ShortCutDeckWindow(QtWidgets.QDialog):
             "Append to Polygon"
         ]
 
-        dropdown = QtWidgets.QComboBox()
-        dropdown.addItems(self.maya_tools)
-        dropdown.setCurrentIndex(1)
-        layout.addWidget(dropdown)
+        grid_format = QtWidgets.QGridLayout()
+        grid_format.setSpacing(12)
+        self.slot_dropdowns = []
+
+        for row in range(3): 
+            for column in range(3):
+                slot_number = (row * 3) + column + 1
+                slot_box = QtWidgets.QGroupBox(f"button{slot_number}")
+                slot_layout = QtWidgets.QVBoxLayout(slot_box)
+
+                dropdown = QtWidgets.QComboBox()
+                dropdown.addItems(self.maya_tools)
+                dropdown.setCurrentIndex(slot_number)
+                slot_layout.addWidget(dropdown)
+
+                grid_format.addWidget(
+                    slot_box,
+                    row,
+                    column
+                )
+
+        layout.addLayout(grid_format)
