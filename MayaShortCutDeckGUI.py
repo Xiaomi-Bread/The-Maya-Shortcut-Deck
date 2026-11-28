@@ -14,8 +14,8 @@ class ShortCutDeckWindow(QtWidgets.QDialog):
     def __init__(self):
         super().__init__(get_main_maya_win())
         self.setWindowTitle("Maya ShortCut Deck")
-        self.setMinimumSize(350, 300)
-        self.setMaximumSize(350, 300)
+        self.setMinimumSize(550, 300)
+        self.setMaximumSize(550, 300)
         self.setWindowFlags(
             self.windowFlags() | QtCore.Qt.Window
         )
@@ -31,16 +31,28 @@ class ShortCutDeckWindow(QtWidgets.QDialog):
         layout.addWidget(Start_description)
 
         self.maya_tools = [
-            "Freeze Transformations",
-            "Combine",
-            "Merge",
-            "Multi-Cut",
-            "Snap to Point",
-            "Bevel",
-            "Mirror",
-            "Center Pivot",
-            "Insert Edge Loop",
             "Append to Polygon"
+            "Bevel",
+            "Center Pivot",
+            "Combine",
+            "Freeze Transformations",
+            "Insert Edge Loop",
+            "Merge",
+            "Mirror",
+            "Multi-Cut",
+            "Snap to Point",   
+        ]
+
+        self.default_layout = [
+            "Append to Polygon"
+            "Bevel",
+            "Center Pivot",
+            "Combine",
+            "Freeze Transformations",
+            "Insert Edge Loop",
+            "Merge",
+            "Mirror",
+            "Multi-Cut",  
         ]
 
         grid_format = QtWidgets.QGridLayout()
@@ -55,7 +67,7 @@ class ShortCutDeckWindow(QtWidgets.QDialog):
 
                 dropdown = QtWidgets.QComboBox()
                 dropdown.addItems(self.maya_tools)
-                dropdown.setCurrentIndex(slot_number)
+                dropdown.setCurrentText(self.default_layout[slot_number -1])
                 slot_layout.addWidget(dropdown)
 
                 grid_format.addWidget(
@@ -64,4 +76,24 @@ class ShortCutDeckWindow(QtWidgets.QDialog):
                     column
                 )
 
+                self.slot_dropdowns.append(dropdown)
+
         layout.addLayout(grid_format)
+        button_format = QtWidgets.QHBoxLayout()
+
+        Default_button = QtWidgets.QPushButton("Reset Arragnment")
+        Default_button.clicked.connect(self.reset_layout)
+
+        button_format.addWidget(Default_button)
+
+        layout.addLayout(button_format)
+
+
+    def reset_layout(self):
+        for index, dropdown in enumerate(
+            self.slot_dropdowns
+        ):
+            dropdown.setCurrentText(
+                self.default_layout[index]
+            )
+
