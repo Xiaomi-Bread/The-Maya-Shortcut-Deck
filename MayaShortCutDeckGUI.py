@@ -18,3 +18,8 @@ class ShortCutDeckWindow(QtWidgets.QDialog):
         self.setWindowFlags(
             self.windowFlags() | QtCore.Qt.Window
         )
+
+        layout = QtWidgets.QVBoxLayout(self)
+        Start_title = QtWidgets.QLabel("Modeler's Shortcut Deck")
+        Start_title.setAlignment(QtCore.Qt.AlignCenter)
+        layout.addWidget(Start_title)
