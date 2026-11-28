@@ -31,7 +31,7 @@ class ShortCutDeckWindow(QtWidgets.QDialog):
         layout.addWidget(Start_description)
 
         self.maya_tools = [
-            "Append to Polygon"
+            "Append to Polygon",
             "Bevel",
             "Center Pivot",
             "Combine",
@@ -40,11 +40,11 @@ class ShortCutDeckWindow(QtWidgets.QDialog):
             "Merge",
             "Mirror",
             "Multi-Cut",
-            "Snap to Point",   
+            "Snap to Point"  
         ]
 
         self.default_layout = [
-            "Append to Polygon"
+            "Append to Polygon",
             "Bevel",
             "Center Pivot",
             "Combine",
@@ -52,7 +52,7 @@ class ShortCutDeckWindow(QtWidgets.QDialog):
             "Insert Edge Loop",
             "Merge",
             "Mirror",
-            "Multi-Cut",  
+            "Multi-Cut"    
         ]
 
         grid_format = QtWidgets.QGridLayout()
@@ -96,4 +96,3 @@ class ShortCutDeckWindow(QtWidgets.QDialog):
             dropdown.setCurrentText(
                 self.default_layout[index]
             )
-
