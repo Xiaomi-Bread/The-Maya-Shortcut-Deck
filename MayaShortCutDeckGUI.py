@@ -15,6 +15,7 @@ class ShortCutDeckWindow(QtWidgets.QDialog):
         super().__init__(get_main_maya_win())
         self.setWindowTitle("Maya ShortCut Deck")
         self.setMinimumSize(350, 200)
+        self.setMaximumSize(350, 200)
         self.setWindowFlags(
             self.windowFlags() | QtCore.Qt.Window
         )
@@ -23,3 +24,7 @@ class ShortCutDeckWindow(QtWidgets.QDialog):
         Start_title = QtWidgets.QLabel("Modeler's Shortcut Deck")
         Start_title.setAlignment(QtCore.Qt.AlignCenter)
         layout.addWidget(Start_title)
+
+        Start_description = QtWidgets.QLabel("Customize tool arrangment")
+        Start_description.setAlignment(QtCore.Qt.AlignCenter)
+        layout.addWidget(Start_description)
