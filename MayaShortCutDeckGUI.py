@@ -18,7 +18,3 @@ class ShortCutDeckWindow(QtWidgets.QDialog):
         self.setWindowFlags(
             self.windowFlags() | QtCore.Qt.Window
         )
-
-def display():
-    shortcut_window = ShortCutDeckWindow()
-    shortcut_window.show()
