@@ -42,3 +42,8 @@ class ShortCutDeckWindow(QtWidgets.QDialog):
             "Insert Edge Loop",
             "Append to Polygon"
         ]
+
+        dropdown = QtWidgets.QComboBox()
+        dropdown.addItems(self.maya_tools)
+        dropdown.setCurrentIndex(1)
+        layout.addWidget(dropdown)
