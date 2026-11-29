@@ -83,8 +83,11 @@ class ShortCutDeckWindow(QtWidgets.QDialog):
 
         Default_button = QtWidgets.QPushButton("Reset Arragnment")
         Default_button.clicked.connect(self.reset_layout)
-
         button_format.addWidget(Default_button)
+
+        Test_button = QtWidgets.QPushButton("Show Arragnment")
+        Test_button.clicked.connect(self.test_layout)
+        button_format.addWidget(Test_button)
 
         layout.addLayout(button_format)
 
@@ -96,3 +99,6 @@ class ShortCutDeckWindow(QtWidgets.QDialog):
             dropdown.setCurrentText(
                 self.default_layout[index]
             )
+
+    def test_layout(self):
+        QtWidgets.QMessageBox.information(self,"your Arragnment")
