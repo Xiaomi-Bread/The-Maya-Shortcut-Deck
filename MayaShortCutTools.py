@@ -3,9 +3,17 @@ import maya.cmds as cmds
 
 def bevel_tool():
 
-    cmds.polyBevel(
-        offset=0.2, segments=1, constructionHistory=True
-    )
+    selection = cmds.ls(selection=True)
+    if not selection: 
+        cmds.warning("Bevel: Please select an edge")
+        return
+
+    bevel_node = cmds.polyBevel3(offset=0.5, offsetAsFraction=True, segments=1, constructionHistory=True)
+    
+    cmds.select(bevel_node, replace=True)
+    cmds.setToolTo("ShowManips")
+    print("Created Bevel Node:", bevel_node)
+
 
 
 def run_tool(tool_name):
