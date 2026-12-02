@@ -93,6 +93,11 @@ class ShortCutDeckWindow(QtWidgets.QDialog):
         Test_button.clicked.connect(self.test_layout)
         button_format.addWidget(Test_button)
 
+        Launch_button = QtWidgets.QPushButton("Launch Deck")
+        Launch_button.clicked.connect(self.launch_deck)
+        button_format.addWidget(Launch_button)
+
+
         layout.addLayout(button_format)
         self.load_layout()
 
@@ -145,6 +150,12 @@ class ShortCutDeckWindow(QtWidgets.QDialog):
                 if saved_tool in self.maya_tools:
                     dropdown.setCurrentText(saved_tool)
 
+    def launch_deck(self):
+        self.picked_tools = self.selected_tools()
+        self.deck_window = StreamDeckGUI(self.picked_tools)
+        self.deck_window.show()
+        self.close()
+
 
 class StreamDeckGUI(QtWidgets.QDialog):
 
@@ -160,7 +171,3 @@ class StreamDeckGUI(QtWidgets.QDialog):
         title = QtWidgets.QLabel("Modeler's Shortcut Deck")
         title.setAlignment(QtCore.Qt.AlignCenter)
         layout.addWidget(title)
-                
-
-
-    
