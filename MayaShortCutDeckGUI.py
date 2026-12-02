@@ -5,6 +5,8 @@ from PySide6 import QtWidgets, QtCore
 import maya.OpenMayaUI as omui
 from shiboken6 import wrapInstance
 
+import MayaShortCutTools
+
 
 def get_main_maya_win():
     main_win = omui.MQtUtil.mainWindow()
@@ -156,9 +158,7 @@ class ShortCutDeckWindow(QtWidgets.QDialog):
         self.deck_window.show()
         self.close()
 
-    def button_clicked(self, button_number):
-        tool_name = self.selected_tools[button_number]
-        QtWidgets.QMessageBox.information(self, "Tool Selected", f"Button {button_number}: {tool_name}")
+    
 
 
 class StreamDeckGUI(QtWidgets.QDialog):
@@ -180,6 +180,7 @@ class StreamDeckGUI(QtWidgets.QDialog):
         grid_format.setSpacing(10)
         self.icon_buttons = []
 
+
         for button_number in range(1, 10):
             tool_name = self.selected_tools.get(button_number,"Empty")
             button = QtWidgets.QPushButton(tool_name)
@@ -197,5 +198,9 @@ class StreamDeckGUI(QtWidgets.QDialog):
 
             self.icon_buttons.append(button)
 
-
         layout.addLayout(grid_format)
+
+
+    def button_clicked(self, button_number):
+        tool_name = self.selected_tools[button_number]
+        MayaShortCutTools.run_tool(tool_name)
