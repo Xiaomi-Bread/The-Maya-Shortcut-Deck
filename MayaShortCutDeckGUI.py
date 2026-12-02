@@ -1,3 +1,5 @@
+import maya.cmds as cmds
+
 from PySide6 import QtWidgets, QtCore
 
 import maya.OpenMayaUI as omui
@@ -78,6 +80,9 @@ class ShortCutDeckWindow(QtWidgets.QDialog):
 
                 self.slot_dropdowns.append(dropdown)
 
+
+
+
         layout.addLayout(grid_format)
         button_format = QtWidgets.QHBoxLayout()
 
@@ -85,11 +90,16 @@ class ShortCutDeckWindow(QtWidgets.QDialog):
         Default_button.clicked.connect(self.reset_layout)
         button_format.addWidget(Default_button)
 
+        Save_button = QtWidgets.QPushButton("Save Arrangement")
+        Save_button.clicked.connect(self.save_layout)
+        button_format.addWidget(Save_button)
+
         Test_button = QtWidgets.QPushButton("Show Arragnment")
         Test_button.clicked.connect(self.test_layout)
         button_format.addWidget(Test_button)
 
         layout.addLayout(button_format)
+        self.load_layout()
 
 
     def reset_layout(self):
@@ -99,6 +109,43 @@ class ShortCutDeckWindow(QtWidgets.QDialog):
             dropdown.setCurrentText(
                 self.default_layout[index]
             )
+        self.save_layout()
+
+    def selected_tools(self):
+        picked_tools = {}
+
+        for index, dropdown in enumerate(
+            self.slot_dropdowns, start=1
+            ): 
+            picked_tools[index] = dropdown.currentText()
+
+        return picked_tools
+
+
+    def save_layout(self):
+        picked_tools = self.selected_tools()
+        for icon_number, tool_name in picked_tools.items():
+            option_name = f"MayaShortCut_Button{icon_number}"
+            cmds.optionVar(stringValue=(option_name, tool_name))
+
+        print("Test complete GUI can save!")
+
 
     def test_layout(self):
-        QtWidgets.QMessageBox.information(self,"your Arragnment")
+
+        picked_tools = self.selected_tools()
+        preview_text = []
+
+        for icon_number, tool_name in picked_tools.items():
+            preview_text.append(f"Button{icon_number} -> {tool_name}")
+
+        QtWidgets.QMessageBox.information(self,"Your Arragnment", "\n".join(preview_text))
+
+
+    def load_layout(self):
+        for index, dropdown in enumerate(self.slot_dropdowns, start=1):
+            option_name = f"MayaShortCut_Button{index}"
+            if cmds.optionVar(exists=option_name):
+                saved_tool = cmds.optionVar(query=option_name)
+                if saved_tool in self.maya_tools:
+                    dropdown.setCurrentText(saved_tool)
