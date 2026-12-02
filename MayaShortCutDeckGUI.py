@@ -156,18 +156,46 @@ class ShortCutDeckWindow(QtWidgets.QDialog):
         self.deck_window.show()
         self.close()
 
+    def button_clicked(self, button_number):
+        tool_name = self.selected_tools[button_number]
+        QtWidgets.QMessageBox.information(self, "Tool Selected", f"Button {button_number}: {tool_name}")
+
 
 class StreamDeckGUI(QtWidgets.QDialog):
 
     def __init__(self, selected_tools):
         super().__init__(get_main_maya_win())
         self.setWindowTitle("Modeler's Shortcut Deck")
-        self.setMinimumSize(500, 500)
-        self.setMaximumSize(500, 500)
+        self.setMinimumSize(300, 300)
+        self.setMaximumSize(300, 300)
 
         self.selected_tools = selected_tools
 
         layout = QtWidgets.QVBoxLayout(self)
-        title = QtWidgets.QLabel("Modeler's Shortcut Deck")
+        title = QtWidgets.QLabel("Shortcut Deck")
         title.setAlignment(QtCore.Qt.AlignCenter)
         layout.addWidget(title)
+
+        grid_format = QtWidgets.QGridLayout()
+        grid_format.setSpacing(10)
+        self.icon_buttons = []
+
+        for button_number in range(1, 10):
+            tool_name = self.selected_tools.get(button_number,"Empty")
+            button = QtWidgets.QPushButton(tool_name)
+            button.setMinimumSize(90, 80)
+
+            row =(button_number - 1) //3
+            column = (button_number -1) % 3
+
+
+            grid_format.addWidget(button, row, column)
+            button.clicked.connect(
+                lambda checked=False, number= button_number:
+                self.button_clicked(number)
+            )
+
+            self.icon_buttons.append(button)
+
+
+        layout.addLayout(grid_format)
