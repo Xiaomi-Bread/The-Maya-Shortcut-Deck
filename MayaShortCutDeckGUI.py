@@ -15,7 +15,7 @@ class ShortCutDeckWindow(QtWidgets.QDialog):
 
     def __init__(self):
         super().__init__(get_main_maya_win())
-        self.setWindowTitle("Maya ShortCut Deck")
+        self.setWindowTitle("Maya ShortCut Deck Menu")
         self.setMinimumSize(550, 300)
         self.setMaximumSize(550, 300)
         self.setWindowFlags(
@@ -23,11 +23,6 @@ class ShortCutDeckWindow(QtWidgets.QDialog):
         )
 
         layout = QtWidgets.QVBoxLayout(self)
-        Start_title = QtWidgets.QLabel("Modeler's Shortcut Deck")
-        Start_title.setAlignment(QtCore.Qt.AlignCenter)
-        layout.addWidget(Start_title)
-
-
         Start_description = QtWidgets.QLabel("Customize tool arrangment")
         Start_description.setAlignment(QtCore.Qt.AlignCenter)
         layout.addWidget(Start_description)
@@ -149,3 +144,23 @@ class ShortCutDeckWindow(QtWidgets.QDialog):
                 saved_tool = cmds.optionVar(query=option_name)
                 if saved_tool in self.maya_tools:
                     dropdown.setCurrentText(saved_tool)
+
+
+class StreamDeckGUI(QtWidgets.QDialog):
+
+    def __init__(self, selected_tools):
+        super().__init__(get_main_maya_win())
+        self.setWindowTitle("Modeler's Shortcut Deck")
+        self.setMinimumSize(500, 500)
+        self.setMaximumSize(500, 500)
+
+        self.selected_tools = selected_tools
+
+        layout = QtWidgets.QVBoxLayout(self)
+        title = QtWidgets.QLabel("Modeler's Shortcut Deck")
+        title.setAlignment(QtCore.Qt.AlignCenter)
+        layout.addWidget(title)
+                
+
+
+    
