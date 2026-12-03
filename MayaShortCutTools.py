@@ -63,7 +63,7 @@ def bevel_tool():
 
     edges = cmds.filterExpand(selectionMask=32, expand=True) or []
     if not edges:
-        cmds.warning("Bevel: Please select an edge")    
+        cmds.warning("Bevel: Please select an edge to activate")    
         return
 
     bevel_node = cmds.polyBevel3(offset=0.5, offsetAsFraction=True, segments=1, constructionHistory=True)
@@ -88,7 +88,7 @@ def combine_tool():
     meshes = selected_meshes()
 
     if len(meshes) < 2: 
-        cmds.warning("Combine: You only selected one, please select at least two polygons.")
+        cmds.warning("Combine: You only selected one/ or did not select, please select at least two polygons.")
         return
 
     combined_poly = cmds.polyUnite(
@@ -104,7 +104,7 @@ def freeze_trasformations_tool():
 
     if not meshes: 
         cmds.warnining(
-            "Freeze Transform: Please select a polygon/edge"
+            "Freeze Transform: Please select a polygon to activate"
         )
         return
     
@@ -135,6 +135,29 @@ def insert_edge_loop_tool():
     cmds.setToolTo(context_name)
 
 
+def merge_tool():
+    vertices = cmds.filterExpand(selectionMask=31, expand=True) or []
+
+    if len(vertices) < 2:
+        cmds.warning("Merge: You only selected one/ or did not select, please select at least two vertices.")
+        return
+
+    cmds.polyMergeVertex(
+        vertices,
+        distance=0.001,
+        constructionHistory=True
+    )
+
+
+def multi_cut_tool():
+    meshes = selected_meshes()
+
+    if not meshes:
+        cmds.warning("Multi-Cut: Please select a polygon to activate")
+        return
+    mel.eval("dR_multiCutTool;")
+    
+
 def run_tool(tool_name):
 
     tool_functions = {
@@ -144,7 +167,9 @@ def run_tool(tool_name):
         "Center Pivot": center_pivot_tool,
         "Combine": combine_tool,
         "Freeze Transformations": freeze_trasformations_tool,
-        "Insert Edge Loop": insert_edge_loop_tool,                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          
+        "Insert Edge Loop": insert_edge_loop_tool,    
+        "Merge": merge_tool,
+        "Multi-Cut": multi_cut_tool
     }
 
     if tool_name in tool_functions:
