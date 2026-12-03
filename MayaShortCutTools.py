@@ -181,6 +181,16 @@ def snap_to_grid_tool():
         print("Grid Snapping is OFF")
     
 
+def delete_history_tool():
+    meshes = selected_meshes()
+
+    if not meshes: 
+        cmds.warning("Delete History: Please select a polygon(s) to activate")
+        return
+
+    cmds.delete(meshes, constructionHistory=True)
+
+
 def run_tool(tool_name):
 
     tool_functions = {
@@ -194,7 +204,11 @@ def run_tool(tool_name):
         "Merge": merge_tool,
         "Multi-Cut": multi_cut_tool,
         "Mirror": mirror_tool,
-        "Snap to Grid": snap_to_grid_tool
+        "Snap to Grid": snap_to_grid_tool,
+
+        #Special Guest
+        "Delete History": delete_history_tool
+
     }
 
     if tool_name in tool_functions:

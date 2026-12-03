@@ -39,7 +39,10 @@ class ShortCutDeckWindow(QtWidgets.QDialog):
             "Merge",
             "Mirror",
             "Multi-Cut",
-            "Snap to Grid"  
+            "Snap to Grid", 
+
+            #Special Guest
+            "Delete History" 
         ]
 
         self.default_layout = [
@@ -161,7 +164,9 @@ class StreamDeckGUI(QtWidgets.QDialog):
             "Merge": "Merge",
             "Mirror": "Mirror",
             "Multi-Cut": "Multi-Cut",
-            "Snap to Grid": "Snap"
+            "Snap to Grid": "Snap",
+
+            "Delete History": "Del History"
         }
 
         layout = QtWidgets.QVBoxLayout(self)
