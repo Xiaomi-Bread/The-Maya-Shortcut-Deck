@@ -1,7 +1,7 @@
 import maya.cmds as cmds
 import maya.mel as mel
 
-
+#--- Made so some tool can actually function---
 def selected_meshes():
 
     selection = cmds.ls(
@@ -44,6 +44,7 @@ def selected_meshes():
 
     return mesh_objects    
 
+#--- ALL TOOLS THAT WILL BE USED FOR THE SHORTCUT DECK---
 
 def append_to_polygon_tool():
     meshes = selected_meshes()
@@ -190,6 +191,7 @@ def delete_history_tool():
 
     cmds.delete(meshes, constructionHistory=True)
 
+#--- Runs the tools---
 
 def run_tool(tool_name):
 

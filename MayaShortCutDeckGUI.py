@@ -7,6 +7,7 @@ from shiboken6 import wrapInstance
 
 import MayaShortCutTools
 
+#--- To keep GUI in the main Maya screen ---
 
 def get_main_maya_win():
     main_win = omui.MQtUtil.mainWindow()
@@ -16,6 +17,8 @@ def get_main_maya_win():
 class ShortCutDeckWindow(QtWidgets.QDialog):  
 
     def __init__(self):
+
+        #--- Start Menu setup --- 
         super().__init__(get_main_maya_win())
         self.setWindowTitle("Maya ShortCut Deck Menu")
         self.setMinimumSize(550, 300)
@@ -80,6 +83,7 @@ class ShortCutDeckWindow(QtWidgets.QDialog):
 
                 self.slot_dropdowns.append(dropdown)
 
+        #--- Buttons for the Start Menu ---
 
         layout.addLayout(grid_format)
         button_format = QtWidgets.QHBoxLayout()
@@ -99,6 +103,7 @@ class ShortCutDeckWindow(QtWidgets.QDialog):
         layout.addLayout(button_format)
         self.load_layout()
 
+    # ---Button functionality--- 
 
     def reset_layout(self):
         for index, dropdown in enumerate(
@@ -119,15 +124,13 @@ class ShortCutDeckWindow(QtWidgets.QDialog):
 
         return picked_tools
 
-
     def save_layout(self):
         picked_tools = self.selected_tools()
         for icon_number, tool_name in picked_tools.items():
             option_name = f"MayaShortCut_Button{icon_number}"
             cmds.optionVar(stringValue=(option_name, tool_name))
 
-        print("Test complete GUI can save!")
-
+        print("Your Tool arragnment has been saved!")
 
     def load_layout(self):
         for index, dropdown in enumerate(self.slot_dropdowns, start=1):
@@ -144,6 +147,7 @@ class ShortCutDeckWindow(QtWidgets.QDialog):
         self.close()
 
 
+#--- Actual Shortcut Deck (Stream Deck) set up---
 class StreamDeckGUI(QtWidgets.QDialog):
 
     def __init__(self, selected_tools):
@@ -178,7 +182,7 @@ class StreamDeckGUI(QtWidgets.QDialog):
         grid_format.setSpacing(10)
         self.icon_buttons = []
 
-
+        # ---GUI set up---
         for button_number in range(1, 10):
             tool_name = self.selected_tools.get(button_number,"Empty")
             button_text = self.button_labels.get(tool_name, tool_name)
@@ -200,7 +204,7 @@ class StreamDeckGUI(QtWidgets.QDialog):
 
         layout.addLayout(grid_format)
 
-
+    #--- Make the button usable with maya tools --- 
     def button_clicked(self, button_number):
         tool_name = self.selected_tools[button_number]
         MayaShortCutTools.run_tool(tool_name)
