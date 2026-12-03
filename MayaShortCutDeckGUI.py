@@ -78,8 +78,6 @@ class ShortCutDeckWindow(QtWidgets.QDialog):
                 self.slot_dropdowns.append(dropdown)
 
 
-
-
         layout.addLayout(grid_format)
         button_format = QtWidgets.QHBoxLayout()
 
@@ -125,7 +123,7 @@ class ShortCutDeckWindow(QtWidgets.QDialog):
             option_name = f"MayaShortCut_Button{icon_number}"
             cmds.optionVar(stringValue=(option_name, tool_name))
 
-        print("Arragnment Saved for the Shortcut Deck!")
+        print("Test complete GUI can save!")
 
 
     def load_layout(self):
@@ -153,6 +151,19 @@ class StreamDeckGUI(QtWidgets.QDialog):
 
         self.selected_tools = selected_tools
 
+        self.button_labels = {
+            "Append to Polygon": "Append",
+            "Bevel": "Bevel",
+            "Center Pivot": "Pivot",
+            "Combine": "Combine",
+            "Freeze Transformations": "Freeze",
+            "Insert Edge Loop": "Edge Loop",
+            "Merge": "Merge",
+            "Mirror": "Mirror",
+            "Multi-Cut": "Multi-Cut",
+            "Snap to Grid": "Snap"
+        }
+
         layout = QtWidgets.QVBoxLayout(self)
         title = QtWidgets.QLabel("Shortcut Deck")
         title.setAlignment(QtCore.Qt.AlignCenter)
@@ -165,12 +176,14 @@ class StreamDeckGUI(QtWidgets.QDialog):
 
         for button_number in range(1, 10):
             tool_name = self.selected_tools.get(button_number,"Empty")
-            button = QtWidgets.QPushButton(tool_name)
+            button_text = self.button_labels.get(tool_name, tool_name)
+
+            button = QtWidgets.QPushButton(button_text)
             button.setMinimumSize(90, 80)
+            button.setToolTip(tool_name)
 
             row =(button_number - 1) //3
             column = (button_number -1) % 3
-
 
             grid_format.addWidget(button, row, column)
             button.clicked.connect(
