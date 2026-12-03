@@ -47,9 +47,9 @@ def selected_meshes():
 
 def bevel_tool():
 
-    selection = cmds.ls(selection=True)
-    if not selection: 
-        cmds.warning("Bevel: Please select an edge")
+    edges = cmds.filterExpand(selectionMask=32, expand=True) or []
+    if not edges:
+        cmds.warning("Bevel: Please select an edge")    
         return
 
     bevel_node = cmds.polyBevel3(offset=0.5, offsetAsFraction=True, segments=1, constructionHistory=True)
