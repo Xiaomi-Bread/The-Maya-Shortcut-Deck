@@ -125,7 +125,7 @@ class ShortCutDeckWindow(QtWidgets.QDialog):
             option_name = f"MayaShortCut_Button{icon_number}"
             cmds.optionVar(stringValue=(option_name, tool_name))
 
-        print("Test complete GUI can save!")
+        print("Arragnment Saved for the Shortcut Deck!")
 
 
     def load_layout(self):

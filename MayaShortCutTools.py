@@ -149,6 +149,16 @@ def merge_tool():
     )
 
 
+def mirror_tool():
+    meshes = selected_meshes()
+
+    if not meshes:
+        cmds.warning("Mirror: Please select a polygon to activate")
+        return
+
+    mel.eval("performPolyMirror 1;")
+
+
 def multi_cut_tool():
     meshes = selected_meshes()
 
@@ -183,6 +193,7 @@ def run_tool(tool_name):
         "Insert Edge Loop": insert_edge_loop_tool,    
         "Merge": merge_tool,
         "Multi-Cut": multi_cut_tool,
+        "Mirror": mirror_tool,
         "Snap to Grid": snap_to_grid_tool
     }
 
