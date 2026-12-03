@@ -45,6 +45,20 @@ def selected_meshes():
     return mesh_objects    
 
 
+def append_to_polygon_tool():
+    meshes = selected_meshes()
+
+    if len(meshes) !=1: 
+        cmds.warning("Append to Polygon: Select a polygon to Append")
+        return
+
+    context_name = "MayaShortCut_AppendPolygon"
+    if not cmds.polyAppendFacetCtx(context_name, exists=True):
+        cmds.polyAppendFacetCtx(context_name)
+
+    cmds.setToolTo(context_name)
+
+
 def bevel_tool():
 
     edges = cmds.filterExpand(selectionMask=32, expand=True) or []
@@ -83,7 +97,8 @@ def run_tool(tool_name):
     tool_functions = {
 
         "Bevel": bevel_tool,
-        "Freeze Transformations": freeze_trasformations_tools
+        "Freeze Transformations": freeze_trasformations_tools,
+        "Append to Polygon": append_to_polygon_tool
     }
 
     if tool_name in tool_functions:
