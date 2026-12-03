@@ -39,7 +39,7 @@ class ShortCutDeckWindow(QtWidgets.QDialog):
             "Merge",
             "Mirror",
             "Multi-Cut",
-            "Snap to Point"  
+            "Snap to Grid"  
         ]
 
         self.default_layout = [
@@ -91,14 +91,9 @@ class ShortCutDeckWindow(QtWidgets.QDialog):
         Save_button.clicked.connect(self.save_layout)
         button_format.addWidget(Save_button)
 
-        Test_button = QtWidgets.QPushButton("Show Arragnment")
-        Test_button.clicked.connect(self.test_layout)
-        button_format.addWidget(Test_button)
-
         Launch_button = QtWidgets.QPushButton("Launch Deck")
         Launch_button.clicked.connect(self.launch_deck)
         button_format.addWidget(Launch_button)
-
 
         layout.addLayout(button_format)
         self.load_layout()
@@ -133,17 +128,6 @@ class ShortCutDeckWindow(QtWidgets.QDialog):
         print("Test complete GUI can save!")
 
 
-    def test_layout(self):
-
-        picked_tools = self.selected_tools()
-        preview_text = []
-
-        for icon_number, tool_name in picked_tools.items():
-            preview_text.append(f"Button{icon_number} -> {tool_name}")
-
-        QtWidgets.QMessageBox.information(self,"Your Arragnment", "\n".join(preview_text))
-
-
     def load_layout(self):
         for index, dropdown in enumerate(self.slot_dropdowns, start=1):
             option_name = f"MayaShortCut_Button{index}"
@@ -157,8 +141,6 @@ class ShortCutDeckWindow(QtWidgets.QDialog):
         self.deck_window = StreamDeckGUI(self.picked_tools)
         self.deck_window.show()
         self.close()
-
-    
 
 
 class StreamDeckGUI(QtWidgets.QDialog):

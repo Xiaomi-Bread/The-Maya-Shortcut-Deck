@@ -156,6 +156,19 @@ def multi_cut_tool():
         cmds.warning("Multi-Cut: Please select a polygon to activate")
         return
     mel.eval("dR_multiCutTool;")
+
+
+def snap_to_grid_tool():
+    current_area = cmds.snapMode(query=True, grid=True)
+
+    new_area = not current_area
+
+    cmds.snapMode(grid=new_area)
+
+    if new_area:
+        print("Grid Snapping is ON")
+    else:
+        print("Grid Snapping is OFF")
     
 
 def run_tool(tool_name):
@@ -169,7 +182,8 @@ def run_tool(tool_name):
         "Freeze Transformations": freeze_trasformations_tool,
         "Insert Edge Loop": insert_edge_loop_tool,    
         "Merge": merge_tool,
-        "Multi-Cut": multi_cut_tool
+        "Multi-Cut": multi_cut_tool,
+        "Snap to Grid": snap_to_grid_tool
     }
 
     if tool_name in tool_functions:
