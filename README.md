@@ -71,7 +71,7 @@ There is two ways to go on about this:
 
 1. If you just wish to use the codes. Open the Maya Script editor at the bottom right hand corner. Make sure Python is select instead of MEL and type in: 
 
-    import importlib
+    ```import importlib
     import MayaShortCutTools
     import MayaShortCutDeckGUI
 
@@ -80,7 +80,7 @@ There is two ways to go on about this:
 
     shortcut_window = MayaShortCutDeckGUI.ShortCutDeckWindow()
 
-    shortcut_window.show()
+    shortcut_window.show()```
 
 
 If you wish to make it a costum shelf in Maya.
@@ -96,7 +96,7 @@ If you wish to make it a costum shelf in Maya.
 
 5. Right click and you should see a small menu -> click on edit and make sure you swich to Python instead of MEl and type in: 
 
-    import importlib
+    ```import importlib
     import MayaShortCutTools
     import MayaShortCutDeckGUI
 
@@ -105,7 +105,7 @@ If you wish to make it a costum shelf in Maya.
 
     shortcut_window = MayaShortCutDeckGUI.ShortCutDeckWindow()
 
-    shortcut_window.show()
+    shortcut_window.show()```
 
 
 # Enjoy!
