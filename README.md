@@ -80,7 +80,7 @@ There is two ways to go on about this:
 
     shortcut_window = MayaShortCutDeckGUI.ShortCutDeckWindow()
 
-    shortcut_window.show()```
+    shortcut_window.show()
 
 
 If you wish to make it a costum shelf in Maya.
@@ -105,7 +105,7 @@ If you wish to make it a costum shelf in Maya.
 
     shortcut_window = MayaShortCutDeckGUI.ShortCutDeckWindow()
 
-    shortcut_window.show()```
+    shortcut_window.show()
 
 
 # Enjoy!
